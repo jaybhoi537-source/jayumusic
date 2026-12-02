@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musicify - Your Library</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/library.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar - Same as Home -->
+    <aside class="sidebar">
+        <h1 class="logo">♫ Musicify</h1>
+        <ul>
+            <li><a href="index.html">⌂ Home</a></li>
+            <li><a href="search.html">🔍 Search</a></li>
+            <li class="active">☷ Your Library</li>
+            <li><a href="like.html">♡ Liked Songs</a></li>
+        </ul>
+        <hr>
+        <h3>Your Playlists</h3>
+        <p>My Favorites</p>
+        <p>Romantic Songs</p>
+        <p>Workout Mix</p>
+    </aside>
+
+    <!-- Main -->
+    <main class="main library-main">
+        <header>
+            <div class="navigation">
+                <button onclick="history.back()">‹</button>
+                <button onclick="history.forward()">›</button>
+            </div>
+            <input type="text" id="search" placeholder="Search in Your Library...">
+            <button class="login">Login</button>
+        </header>
+
+        <!-- Library Banner -->
+        <section class="lib-top">
+            <img src="https://picsum.photos/200?random=99" class="lib-cover">
+            <div>
+                <p>Playlist • Musicify</p>
+                <h1>Your Library</h1>
+                <p>8 songs • Punjabi, Gujarati, Hindi, English</p>
+                <button class="play-all" id="playAllBtn">▶ Play All</button>
+            </div>
+        </section>
+
+        <!-- Filter - Works with script.js search also -->
+        <div class="lib-filter">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="punjabi">Punjabi</button>
+            <button class="filter-btn" data-filter="gujarati">Gujarati</button>
+            <button class="filter-btn" data-filter="hindi">Hindi</button>
+            <button class="filter-btn" data-filter="english">English</button>
+        </div>
+
+        <!-- Library Songs - IMPORTANT: class="music-card" so your script.js can play them -->
+        <h2>Your Songs</h2>
+        <div class="music-grid lib-grid">
+            <div class="music-card" data-type="punjabi">
+                <img src="https://picsum.photos/200?random=11">
+                <h3>Punjabi Hits</h3><p>Best Punjabi songs</p>
+            </div>
+            <div class="music-card" data-type="punjabi">
+                <img src="https://picsum.photos/200?random=12">
+                <h3>Punjabi Love</h3><p>Romantic Punjabi songs</p>
+            </div>
+            <div class="music-card" data-type="gujarati">
+                <img src="https://picsum.photos/200?random=21">
+                <h3>Gujarati Hits</h3><p>Popular Gujarati songs</p>
+            </div>
+            <div class="music-card" data-type="gujarati">
+                <img src="https://picsum.photos/200?random=22">
+                <h3>Gujarati Garba</h3><p>Navratri special</p>
+            </div>
+            <div class="music-card" data-type="hindi">
+                <img src="https://picsum.photos/200?random=31">
+                <h3>Hindi Hits</h3><p>Top Hindi songs</p>
+            </div>
+            <div class="music-card" data-type="hindi">
+                <img src="https://picsum.photos/200?random=32">
+                <h3>Romantic Hindi</h3><p>Love forever</p>
+            </div>
+            <div class="music-card" data-type="english">
+                <img src="https://picsum.photos/200?random=41">
+                <h3>Top English</h3><p>Popular English hits</p>
+            </div>
+            <div class="music-card" data-type="english">
+                <img src="https://picsum.photos/200?random=43">
+                <h3>Pop Music</h3><p>Best pop collection</p>
+            </div>
+        </div>
+
+        <!-- Your Playlists -->
+        <h2 class="lib-title">Your Playlists</h2>
+        <div class="music-grid">
+            <div class="playlist-card"><img src="https://picsum.photos/200?random=61"><h3>My Favorites</h3><p>12 songs</p></div>
+            <div class="playlist-card"><img src="https://picsum.photos/200?random=62"><h3>Romantic Songs</h3><p>8 songs</p></div>
+            <div class="playlist-card"><img src="https://picsum.photos/200?random=63"><h3>Workout Mix</h3><p>15 songs</p></div>
+            <div class="playlist-card"><img src="https://picsum.photos/200?random=64"><h3>Liked Songs</h3><p>134 songs</p></div>
+        </div>
+    </main>
+</div>
+
+<!-- Same Player - Same IDs as Home, so same script.js works -->
+<div class="music-player">
+    <div class="song-info">
+        <img id="cover" src="https://picsum.photos/200?random=11">
+        <div class="song-details">
+            <h4 id="song-title">Punjabi Hits</h4>
+            <p id="artist">Punjabi Artist</p>
+        </div>
+        <button class="like-btn" id="like">♡</button>
+    </div>
+    <div class="player-center">
+        <div class="controls">
+            <button id="shuffle">🔀</button>
+            <button id="prev">⏮</button>
+            <button id="play">▶️</button>
+            <button id="next">⏭</button>
+            <button id="repeat">🔁</button>
+        </div>
+        <div class="progress-area">
+            <span id="current-time">0:00</span>
+            <input type="range" id="progress" value="0" min="0" max="100">
+            <span id="duration">0:00</span>
+        </div>
+    </div>
+    <div class="volume-control">
+        <span>🔊</span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7">
+    </div>
+</div>
+
+<audio id="audio"></audio>
+
+<!-- SAME JS AS HOME PAGE -->
+<script src="../js/script.js"></script>
+
+<!-- Only Library Filter + Play All - Small Extra -->
+<script>
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      let f = btn.dataset.filter;
+      document.querySelectorAll(".lib-grid .music-card").forEach(card => {
+        card.style.display = (f === "all" || card.dataset.type === f) ? "block" : "none";
+      });
+    });
+  });
+  document.getElementById("playAllBtn").addEventListener("click", () => {
+    document.querySelector(".lib-grid .music-card").click();
+  });
+</script>
+
+</body>
+</html>

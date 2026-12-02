@@ -1,0 +1,72 @@
+.search-main { padding-bottom: 120px; }
+.sidebar ul li a { color: #b3b3b3; text-decoration: none; }
+.sidebar ul li.active a { color: white; }
+
+.search-box-area { margin: 30px 0; }
+.search-box-area h1 { font-size: 30px; margin-bottom: 8px; }
+.hint { color: #aaa; font-size: 13px; margin-bottom: 18px; }
+.hint b { color: #1ed760; background: #232323; padding: 2px 8px; border-radius: 5px; }
+
+.big-search {
+  display: flex; align-items: center; gap: 10px;
+  background: #232323; border: 2px solid #333;
+  border-radius: 30px; padding: 10px 18px;
+  max-width: 650px;
+}
+.big-search:focus-within { border-color: #1ed760; }
+.big-search span { font-size: 20px; }
+.big-search input {
+  flex: 1; background: none; border: none; outline: none;
+  color: white; font-size: 17px; padding: 8px 0;
+}
+.big-search button {
+  background: #333; color: white; border: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  font-size: 16px; cursor: pointer;
+}
+.big-search button:hover { background: #1ed760; color: black; }
+
+.search-tags { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.tag {
+  background: #232323; color: white; border: none;
+  padding: 8px 16px; border-radius: 20px; cursor: pointer;
+}
+.tag.active { background: white; color: black; }
+
+.search-grid { margin-top: 20px; }
+
+/* TOUCH KEYBOARD */
+.touch-keyboard {
+  position: fixed; left: 0; right: 0; bottom: 90px;
+  background: #1a1a1a; border-top: 2px solid #333;
+  padding: 12px; z-index: 2000;
+  transform: translateY(110%); transition: 0.3s;
+}
+.touch-keyboard.open { transform: translateY(0); }
+
+.kb-top { display: flex; justify-content: space-between; margin-bottom: 10px; color: #aaa; font-size: 13px; }
+.kb-top button { background: #333; color: white; border: none; padding: 6px 12px; border-radius: 15px; cursor: pointer; }
+
+.kb-row { display: flex; gap: 6px; justify-content: center; margin-bottom: 6px; }
+.kb-row button {
+  flex: 1; max-width: 55px; height: 48px;
+  background: #333; color: white; border: none;
+  border-radius: 8px; font-size: 17px; cursor: pointer;
+}
+.kb-row button:active { background: #1ed760; color: black; transform: scale(0.95); }
+.kb-back { background: #e74c3c !important; max-width: 70px !important; }
+.kb-space { max-width: 220px !important; flex: 3 !important; }
+.kb-clear { max-width: 90px !important; background: #555 !important; }
+.kb-search { max-width: 110px !important; background: #1ed760 !important; color: black !important; font-weight: bold; }
+.kb-shift { max-width: 65px !important; }
+
+@media(max-width: 600px){
+  .search-box-area h1 { font-size: 22px; }
+  .touch-keyboard { bottom: 85px; }
+  .kb-row button { height: 42px; font-size: 15px; }
+}
+
+li a{
+    text-decoration: none;
+    color: inherit;
+}

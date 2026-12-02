@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musicify - Liked Songs</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/liked.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="logo">♫ Musicify</h1>
+        <ul>
+            <li><a href="index.html">⌂ Home</a></li>
+            <li><a href="search.html">🔍 Search</a></li>
+            <li><a href="lib.html">☷ Your Library</a></li>
+            <li class="active">♡ Liked Songs</li>
+        </ul>
+        <hr>
+        <h3>Your Playlists</h3>
+        <p>My Favorites</p>
+        <p>Romantic Songs</p>
+        <p>Workout Mix</p>
+    </aside>
+
+    <!-- Main -->
+    <main class="main liked-main">
+        <header>
+            <div class="navigation">
+                <button onclick="history.back()">‹</button>
+                <button onclick="history.forward()">›</button>
+            </div>
+            <input type="text" id="search" placeholder="Search in Liked Songs...">
+            <button class="login">Login</button>
+        </header>
+
+        <!-- Liked Banner -->
+        <section class="liked-top">
+            <div class="liked-cover">♥</div>
+            <div>
+                <p>Playlist • Musicify</p>
+                <h1>Liked Songs</h1>
+                <p>8 songs • All your ♥ songs in one place</p>
+                <button class="play-all" id="playAllBtn">▶ Play All</button>
+                <button class="shuffle-all" id="shuffleAllBtn">🔀 Shuffle</button>
+            </div>
+        </section>
+
+        <!-- Liked List - music-card class so same script.js plays them -->
+        <h2>Your Liked Songs</h2>
+        <div class="music-grid liked-grid">
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=11">
+                <h3>Punjabi Hits</h3><p>Best Punjabi songs • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=22">
+                <h3>Gujarati Garba</h3><p>Navratri special • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=31">
+                <h3>Hindi Hits</h3><p>Top Hindi songs • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=43">
+                <h3>Pop Music</h3><p>Best pop collection • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=12">
+                <h3>Punjabi Love</h3><p>Romantic Punjabi • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=24">
+                <h3>Gujarati Love</h3><p>Romantic Gujarati • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=32">
+                <h3>Romantic Hindi</h3><p>Love forever • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=41">
+                <h3>Top English</h3><p>Popular English hits • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+        </div>
+
+        <!-- Empty State - Hidden by default -->
+        <div class="empty" id="emptyBox" style="display:none;">
+            <h2>No Liked Songs Yet 💔</h2>
+            <p>Tap ♥ on any song to add it here.</p>
+            <a href="index.html"><button class="play-all">Go to Home</button></a>
+        </div>
+    </main>
+</div>
+
+<!-- Same Player - Same IDs -->
+<div class="music-player">
+    <div class="song-info">
+        <img id="cover" src="https://picsum.photos/200?random=11">
+        <div class="song-details">
+            <h4 id="song-title">Punjabi Hits</h4>
+            <p id="artist">Punjabi Artist</p>
+        </div>
+        <button class="like-btn" id="like">♥</button>
+    </div>
+    <div class="player-center">
+        <div class="controls">
+            <button id="shuffle">🔀</button>
+            <button id="prev">⏮</button>
+            <button id="play">▶️</button>
+            <button id="next">⏭</button>
+            <button id="repeat">🔁</button>
+        </div>
+        <div class="progress-area">
+            <span id="current-time">0:00</span>
+            <input type="range" id="progress" value="0" min="0" max="100">
+            <span id="duration">0:00</span>
+        </div>
+    </div>
+    <div class="volume-control">
+        <span>🔊</span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7">
+    </div>
+</div>
+
+<audio id="audio"></audio>
+
+<!-- SAME JS -->
+<script src="../js/script.js"></script>
+
+<!-- Only Liked Page Extra - Unlike + Play All -->
+<script>
+  document.getElementById("playAllBtn").addEventListener("click", () => {
+    document.querySelector(".liked-grid .music-card").click();
+  });
+  document.getElementById("shuffleAllBtn").addEventListener("click", () => {
+    let cards = document.querySelectorAll(".liked-grid .music-card");
+    cards[Math.floor(Math.random() * cards.length)].click();
+  });
+  // Unlike button - remove card
+  document.querySelectorAll(".unlike").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation(); // don't play song
+      btn.closest(".music-card").remove();
+      if (document.querySelectorAll(".liked-grid .music-card").length === 0) {
+        document.getElementById("emptyBox").style.display = "block";
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
