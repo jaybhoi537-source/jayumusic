@@ -77,7 +77,7 @@ body {
     min-width: 0;
     background: linear-gradient(#252525, #121212 40%);
     border-radius: 10px;
-    padding: 20px;
+    padding: 20px 20px 120px;
     overflow: hidden;
 }
 
@@ -244,8 +244,9 @@ header input {
 }
 
 .music-card img {
+    display: block;
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 7px;
     margin-bottom: 13px;
@@ -274,13 +275,50 @@ header input {
     }
 }
 
-@media(max-width: 600px) {
+@media(max-width: 700px) {
+    .container {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+    }
+
     .sidebar {
-        display: none;
+        width: auto;
+        padding: 14px 16px;
+    }
+
+    .logo {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .sidebar li {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .sidebar hr {
+        margin: 10px 0;
+    }
+
+    .sidebar h3 {
+        margin: 8px 0;
+    }
+
+    .sidebar p {
+        display: inline-block;
+        margin: 4px 12px 0 0;
     }
 
     .main {
-        padding: 15px;
+        padding: 15px 15px 110px;
+        overflow: visible;
     }
 
     .music-grid {
@@ -303,12 +341,32 @@ header input {
         font-size: 25px;
     }
 
+    header {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .navigation {
+        display: flex;
+        gap: 4px;
+    }
+
+    .navigation button {
+        width: 30px;
+        height: 30px;
+        font-size: 22px;
+    }
+
     header input {
-        max-width: 65%;
+        flex: 1 1 90px;
+        width: auto;
+        min-width: 0;
+        max-width: none;
     }
 
     .login {
-        padding: 10px 13px;
+        padding: 8px 12px;
+        font-size: 14px;
     }
 }
 
@@ -336,30 +394,44 @@ header input {
 
 /* Song Information */
 
-.song-info {
+.song-info,
+.player-song {
     display: flex;
     align-items: center;
     gap: 12px;
-    width: 25%;
+    flex: 0 1 25%;
     min-width: 0;
 }
 
-.song-info img {
+.song-info img,
+.player-song img {
     width: 55px;
     height: 55px;
+    flex: 0 0 55px;
     object-fit: cover;
     border-radius: 6px;
+}
+
+.song-details {
+    flex: 1;
+    min-width: 0;
 }
 
 .song-details h4 {
     color: white;
     font-size: 14px;
     margin-bottom: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .song-details p {
     color: #aaa;
     font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .like-btn {
@@ -373,8 +445,9 @@ header input {
 /* Center Controls */
 
 .player-center {
-    width: 45%;
+    flex: 1 1 45%;
     max-width: 550px;
+    min-width: 0;
 }
 
 .controls {
@@ -433,7 +506,8 @@ header input {
     display: flex;
     align-items: center;
     gap: 10px;
-    width: 20%;
+    flex: 0 1 20%;
+    min-width: 0;
     justify-content: flex-end;
 }
 
@@ -448,19 +522,22 @@ header input {
 @media(max-width: 600px) {
 
     .music-player {
-        height: 85px;
-        padding: 8px;
-        gap: 5px;
+        height: 82px;
+        padding: 8px 10px;
+        gap: 8px;
     }
 
-    .song-info {
-        width: 35%;
+    .song-info,
+    .player-song {
+        flex: 0 1 36%;
         gap: 6px;
     }
 
-    .song-info img {
+    .song-info img,
+    .player-song img {
         width: 40px;
         height: 40px;
+        flex-basis: 40px;
     }
 
     .song-details h4 {
@@ -476,15 +553,21 @@ header input {
     }
 
     .player-center {
-        width: 65%;
+        flex: 1 1 64%;
     }
 
     .controls {
-        gap: 10px;
+        gap: clamp(4px, 2vw, 10px);
+        margin-bottom: 6px;
     }
 
     .controls button {
         font-size: 15px;
+    }
+
+    .progress-area {
+        gap: 5px;
+        font-size: 10px;
     }
 
     .volume-control {

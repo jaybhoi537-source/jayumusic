@@ -16,7 +16,7 @@
 .big-search:focus-within { border-color: #1ed760; }
 .big-search span { font-size: 20px; }
 .big-search input {
-  flex: 1; background: none; border: none; outline: none;
+  flex: 1 1 0; min-width: 0; background: none; border: none; outline: none;
   color: white; font-size: 17px; padding: 8px 0;
 }
 .big-search button {
@@ -62,8 +62,27 @@
 
 @media(max-width: 600px){
   .search-box-area h1 { font-size: 22px; }
+  .big-search { gap: 6px; padding: 8px 12px; }
   .touch-keyboard { bottom: 85px; }
-  .kb-row button { height: 42px; font-size: 15px; }
+  .touch-keyboard {
+    max-height: calc(100vh - 85px);
+    overflow-y: auto;
+  }
+  .kb-row {
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+  .kb-row button {
+    flex: 0 0 30px;
+    height: 42px;
+    max-width: 55px;
+    font-size: 15px;
+  }
+  .kb-back { flex-basis: 42px !important; }
+  .kb-space { flex: 0 0 140px !important; max-width: none !important; }
+  .kb-clear { flex: 0 0 64px !important; max-width: none !important; }
+  .kb-search { flex: 0 0 90px !important; max-width: none !important; }
+  .kb-shift { flex: 0 0 44px !important; max-width: none !important; }
 }
 
 li a{

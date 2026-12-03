@@ -86,7 +86,7 @@
 @media(max-width: 700px){
   .workout-top { flex-direction: column; text-align: center; }
   .workout-cover { width: 120px; height: 120px; min-width: 120px; }
-  .workout-stats { justify-content: center; }
+  .workout-stats { justify-content: center; flex-wrap: wrap; }
   .energy { display: none; }
   #timerText { margin-left: 0; width: 100%; }
 }
