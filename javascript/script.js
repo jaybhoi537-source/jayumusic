@@ -17,30 +17,33 @@ const searchInput = document.getElementById("search");
 
 // ===== SONGS DATA - Same order as your cards =====
 const songs = [
-  // ===== PUNJABI =====
-  { title: "Mere Yaar", artist: "Diljit Dosanjh", cover: "https://picsum.photos/200?random=101", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
-  { title: "High Rated", artist: "Guru Randhawa", cover: "https://picsum.photos/200?random=102", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
-  { title: "Suit Suit", artist: "Guru Randhawa", cover: "https://picsum.photos/200?random=103", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+  // ===== PUNJABI - Home me 1 to 4 =====
+  { title: "Mere Yaar", artist: "Diljit Dosanjh", cover: "https://picsum.photos/200?random=11", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+  { title: "Punjabi Love", artist: "Guru Randhawa", cover: "https://picsum.photos/200?random=12", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
+  { title: "High Rated Beats", artist: "Guru Randhawa", cover: "https://picsum.photos/200?random=13", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" },
+  { title: "Punjabi Sad", artist: "Sidhu Moose Wala", cover: "https://picsum.photos/200?random=14", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
 
-  // ===== GUJARATI =====
-  { title: "Garba Queen", artist: "Kinjal Dave", cover: "https://picsum.photos/200?random=104", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3" },
-  { title: "Vhalam Aavo Ne", artist: "Jignesh Barot", cover: "https://picsum.photos/200?random=105", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" },
-  { title: "Moj Ma Revu", artist: "Aditya Gadhvi", cover: "https://picsum.photos/200?random=106", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" },
+  // ===== GUJARATI - Home me 5 to 8 =====
+  { title: "Gujarati Hits", artist: "Aditya Gadhvi", cover: "https://picsum.photos/200?random=21", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3" },
+  { title: "Garba Queen", artist: "Kinjal Dave", cover: "https://picsum.photos/200?random=22", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3" },
+  { title: "Gujarati Folk", artist: "Jignesh Barot", cover: "https://picsum.photos/200?random=23", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" },
+  { title: "Gujarati Love", artist: "Jignesh Barot", cover: "https://picsum.photos/200?random=24", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" },
 
-  // ===== HINDI =====
-  { title: "Tere Bina", artist: "Arijit Singh", cover: "https://picsum.photos/200?random=107", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" },
-  { title: "Raabta", artist: "Arijit Singh", cover: "https://picsum.photos/200?random=108", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" },
-  { title: "Tum Se Hi", artist: "Mohit Chauhan", cover: "https://picsum.photos/200?random=109", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" },
+  // ===== HINDI - Home me 9 to 12 =====
+  { title: "Tere Bina", artist: "Arijit Singh", cover: "https://picsum.photos/200?random=31", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3" },
+  { title: "Raabta", artist: "Arijit Singh", cover: "https://picsum.photos/200?random=32", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" },
+  { title: "Tum Se Hi", artist: "Mohit Chauhan", cover: "https://picsum.photos/200?random=33", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3" },
+  { title: "90s Classics", artist: "Kumar Sanu", cover: "https://picsum.photos/200?random=34", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" },
 
-  // ===== ENGLISH =====
-  { title: "Shape Of You", artist: "Ed Sheeran", cover: "https://picsum.photos/200?random=110", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3" },
-  { title: "Perfect", artist: "Ed Sheeran", cover: "https://picsum.photos/200?random=111", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3" },
-  { title: "Blinding Lights", artist: "The Weeknd", cover: "https://picsum.photos/200?random=112", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3" },
+  // ===== ENGLISH - Home me 13 to 16 =====
+  { title: "Shape Of You", artist: "Ed Sheeran", cover: "https://picsum.photos/200?random=41", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3" },
+  { title: "Perfect", artist: "Ed Sheeran", cover: "https://picsum.photos/200?random=42", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3" },
+  { title: "Blinding Lights", artist: "The Weeknd", cover: "https://picsum.photos/200?random=43", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" },
+  { title: "English Chill", artist: "Dua Lipa", cover: "https://picsum.photos/200?random=44", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3" },
 
-  // ===== HARYANVI =====
-  { title: "52 Gaj Ka Daman", artist: "Renuka Panwar", cover: "https://picsum.photos/200?random=113", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3" },
-  { title: "Chandigarh", artist: "Masoom Sharma", cover: "https://picsum.photos/200?random=114", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3" },
-  { title: "Bholenath", artist: "Sumit Goswami", cover: "https://picsum.photos/200?random=115", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" },
+  // ===== HARYANVI - Home me 17 to 18 =====
+  { title: "52 Gaj Ka Daman", artist: "Renuka Panwar", cover: "https://picsum.photos/200?random=51", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" },
+  { title: "Haryanvi Dance", artist: "Masoom Sharma", cover: "https://picsum.photos/200?random=52", src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" },
 ];
 
 let currentIndex = 0;
@@ -138,14 +141,20 @@ audio.volume = 0.7;
 volume.addEventListener("input", () => {
   audio.volume = volume.value;
 });
-
-// ===== CLICK CARD TO PLAY =====
-document.querySelectorAll(".music-card").forEach((card, index) => {
+// Card click to play - Works on ALL pages
+document.querySelectorAll(".music-card").forEach((card) => {
   card.addEventListener("click", () => {
-    currentIndex = index;
+    let cardTitle = card.querySelector("h3").textContent.trim();
+    // Title se song dhoondho
+    let foundIndex = songs.findIndex(s => s.title.toLowerCase() === cardTitle.toLowerCase());
+    // Agar title exact na mile, to first word se match karo
+    if (foundIndex === -1) {
+      foundIndex = songs.findIndex(s => cardTitle.toLowerCase().includes(s.title.toLowerCase().split(" ")[0]));
+    }
+    if (foundIndex === -1) foundIndex = 0;
+    currentIndex = foundIndex;
     loadSong(currentIndex);
     playSong();
-    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
   });
 });
 

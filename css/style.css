@@ -27,6 +27,11 @@ body {
     border-radius: 10px;
 }
 
+.sidebar a{
+    color: inherit;
+    text-decoration: none;
+}
+
 .logo {
     color: #1ed760;
     font-size: 27px;

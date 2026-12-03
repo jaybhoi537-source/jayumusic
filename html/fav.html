@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musicify - My Favourites</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/fav.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h1 class="logo">♫ Musicify</h1>
+        <ul>
+            <li><a href="../index.html">⌂ Home</a></li>
+            <li><a href="search.html">🔍 Search</a></li>
+            <li><a href="lib.html">☷ Your Library</a></li>
+            <li><a href="like.html">♡ Liked Songs</a></li>
+        </ul>
+        <hr>
+        
+        <h3>Your Playlists</h3>
+        <p><a href="fav.html">My Favorites</a></p>
+        <p><a href="romantic.html">Romantic Songs</a></p>
+        <p><a href="workout.html">Worlout Mix</a></p>
+    </aside>
+
+    <!-- Main -->
+    <main class="main fav-main">
+        <header>
+            <div class="navigation">
+                <button onclick="history.back()">‹</button>
+                <button onclick="history.forward()">›</button>
+            </div>
+            <input type="text" id="search" placeholder="Search in My Favourites...">
+            <button class="login">Login</button>
+        </header>
+
+        <!-- Favourite Banner -->
+        <section class="fav-top">
+            <div class="fav-cover">
+                <span>♥</span>
+                <p>My Favourites</p>
+            </div>
+            <div class="fav-info">
+                <p>Playlist • Musicify • By You</p>
+                <h1>My Favorites</h1>
+                <p>8 songs • Punjabi, Gujarati, Hindi, English</p>
+                <button class="play-all" id="playAllBtn">▶ Play All</button>
+                <button class="shuffle-all" id="shuffleAllBtn">🔀 Shuffle</button>
+            </div>
+        </section>
+
+        <!-- Favourite Songs - music-card so same script.js plays them -->
+        <div class="fav-list-head">
+            <span>#</span><span>Title</span><span>Artist</span><span>♥</span>
+        </div>
+
+        <div class="music-grid fav-grid">
+            <div class="music-card fav-card">
+                <span class="num">1</span>
+                <img src="https://picsum.photos/200?random=11">
+                <div><h3>Mere Yaar</h3><p>Diljit Dosanjh</p></div>
+                <span class="fav-heart">♥</span>
+            </div>
+            <div class="music-card fav-card">
+                <span class="num">2</span>
+                <img src="https://picsum.photos/200?random=22">
+                <div><h3>Garba Queen</h3><p>Kinjal Dave</p></div>
+                <span class="fav-heart">♥</span>
+            </div>
+            <div class="music-card fav-card">
+                <span class="num">3</span>
+                <img src="https://picsum.photos/200?random=31">
+                <div><h3>Tere Bina</h3><p>Arijit Singh</p></div>
+                <span class="fav-heart">♥</span>
+            </div>
+            <div class="music-card fav-card">
+                <span class="num">4</span>
+                <img src="https://picsum.photos/200?random=41">
+                <div><h3>Shape Of You</h3><p>Ed Sheeran</p></div>
+                <span class="fav-heart">♥</span>
+            </div>
+            <div class="music-card fav-card">
+                <span class="num">5</span>
+                <img src="https://picsum.photos/200?random=12">
+                <div><h3>Punjabi Love</h3><p>Guru Randhawa</p></div>
+                <span class="fav-heart">♥</span>
+            </div>
+            <div class="music-card fav-card">
+                <span class="num">6</span>
+                <img src="https://picsum.photos/200?random=24">
+                <div><h3>Gujarati Love</h3><p>Jignesh Barot</p></div>
+                <span class="fav-heart">♥</span>
+            </div>
+            <div class="music-card fav-card">
+                <span class="num">7</span>
+                <img src="https://picsum.photos/200?random=32">
+                <div><h3>Raabta</h3><p>Arijit Singh</p></div>
+                <span class="fav-heart">♥</span>
+            </div>
+            <div class="music-card fav-card">
+                <span class="num">8</span>
+                <img src="https://picsum.photos/200?random=51">
+                <div><h3>52 Gaj Ka Daman</h3><p>Renuka Panwar</p></div>
+                <span class="fav-heart">♥</span>
+            </div>
+        </div>
+
+        <!-- More Playlists -->
+        <h2 class="more-title">More Playlists For You</h2>
+        <div class="music-grid">
+            <div class="playlist-card"><img src="https://picsum.photos/200?random=61"><h3>Romantic Songs</h3><p>8 songs</p></div>
+            <div class="playlist-card"><img src="https://picsum.photos/200?random=62"><h3>Workout Mix</h3><p>15 songs</p></div>
+            <div class="playlist-card"><img src="https://picsum.photos/200?random=63"><h3>Party Hits</h3><p>20 songs</p></div>
+            <div class="playlist-card"><img src="https://picsum.photos/200?random=64"><h3>Sad Songs</h3><p>10 songs</p></div>
+        </div>
+    </main>
+</div>
+
+<!-- Same Player - Same as your Home page -->
+<div class="music-player">
+    <div class="player-song">
+        <img id="cover" src="https://picsum.photos/200?random=101" alt="Album cover">
+        <div class="song-details">
+            <h4 id="song-title">Mere Yaar</h4>
+            <p id="artist">Diljit Dosanjh</p>
+        </div>
+        <button class="like-btn" id="like">♥</button>
+    </div>
+    <div class="player-center">
+        <div class="controls">
+            <button id="shuffle">🔀</button>
+            <button onclick="previousSong()" id="prev" title="Previous">⏮</button>
+            <button id="play">▶</button>
+            <button id="next">⏭</button>
+            <button id="repeat">🔁</button>
+        </div>
+        <div class="progress-area">
+            <span id="current-time">0:00</span>
+            <input type="range" id="progress" value="0" min="0" max="100">
+            <span id="duration">0:00</span>
+        </div>
+    </div>
+    <div class="volume-control">
+        <span>🔊</span>
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7">
+    </div>
+</div>
+
+<audio id="mainaudio"></audio>
+<script src="../javascript/script.js"></script>
+
+<!-- Only Favourite Extra -->
+<script>
+  document.getElementById("playAllBtn").addEventListener("click", () => {
+    document.querySelector(".fav-grid .music-card").click();
+  });
+  document.getElementById("shuffleAllBtn").addEventListener("click", () => {
+    let cards = document.querySelectorAll(".fav-grid .music-card");
+    cards[Math.floor(Math.random() * cards.length)].click();
+  });
+  // Heart click = Remove from favourites
+  document.querySelectorAll(".fav-heart").forEach(heart => {
+    heart.addEventListener("click", (e) => {
+      e.stopPropagation();
+      heart.closest(".fav-card").remove();
+      // Renumber
+      document.querySelectorAll(".fav-card .num").forEach((n,i)=> n.textContent = i+1);
+    });
+  });
+</script>
+
+</body>
+</html>

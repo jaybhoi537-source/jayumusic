@@ -70,3 +70,8 @@ li a{
     text-decoration: none;
     color: inherit;
 }
+
+.sidebar a{
+    color: inherit;
+    text-decoration: none;
+}

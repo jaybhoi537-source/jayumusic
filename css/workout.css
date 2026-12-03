@@ -1,0 +1,97 @@
+.workout-main { padding-bottom: 120px; }
+.sidebar ul li a { color: #b3b3b3; text-decoration: none; }
+.sidebar p a { color: #b3b3b3; text-decoration: none; }
+.active-playlist { color: #ff6d00 !important; font-weight: bold; }
+
+.workout-top {
+  display: flex; gap: 22px; align-items: center;
+  margin: 30px 0 15px 0; padding: 25px; border-radius: 12px;
+  background: linear-gradient(120deg, #ff6d00, #ff3d00, #1a1a1a);
+}
+.workout-cover {
+  width: 150px; height: 150px; min-width: 150px;
+  background: linear-gradient(135deg, #ffb300, #ff6d00);
+  border-radius: 12px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  box-shadow: 0 10px 25px rgba(255,109,0,0.4);
+}
+.workout-cover span { font-size: 60px; }
+.workout-cover p { color: white; font-weight: bold; margin-top: 5px; letter-spacing: 2px; }
+.workout-info { flex: 1; }
+.workout-info p { color: #ffe0b2; }
+.workout-info h1 { font-size: 36px; margin: 10px 0; color: white; }
+
+.workout-stats { display: flex; gap: 15px; }
+.workout-stats div {
+  background: rgba(0,0,0,0.4); padding: 12px 16px;
+  border-radius: 10px; text-align: center; display: flex; flex-direction: column;
+}
+.workout-stats b { color: white; font-size: 16px; }
+.workout-stats span { color: #ffcc80; font-size: 11px; margin-top: 3px; }
+
+.play-all {
+  margin-top: 15px; background: white; color: black;
+  border: none; padding: 12px 25px; border-radius: 25px;
+  font-weight: bold; cursor: pointer; margin-right: 10px;
+}
+.play-all:hover { transform: scale(1.05); }
+.shuffle-all {
+  margin-top: 15px; background: #232323; color: white;
+  border: none; padding: 12px 25px; border-radius: 25px;
+  font-weight: bold; cursor: pointer;
+}
+
+.workout-timer {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: #1e1e1e; padding: 14px 16px; border-radius: 10px;
+  margin-bottom: 20px; border: 1px solid #ff6d00;
+}
+.workout-timer span:first-child { font-weight: bold; }
+#timerText { color: #ffab40; font-size: 13px; margin-left: auto; }
+.timer-btn {
+  background: #333; color: white; border: none;
+  padding: 7px 14px; border-radius: 20px; cursor: pointer;
+}
+.timer-btn:hover { background: #555; }
+.active-timer { background: #ff6d00 !important; color: white !important; font-weight: bold; }
+
+.fav-list-head {
+  display: flex; gap: 15px; padding: 10px 15px;
+  color: #aaa; font-size: 13px; border-bottom: 1px solid #333;
+}
+.fav-list-head span:nth-child(2) { flex: 1; }
+
+.workout-grid { display: flex !important; flex-direction: column; gap: 8px; margin-top: 10px; }
+.workout-card {
+  display: flex !important; align-items: center; gap: 15px;
+  background: #181818; padding: 10px 15px !important; border-radius: 10px;
+}
+.workout-card:hover { background: #2b1a00; }
+.workout-card .num { color: #aaa; width: 20px; text-align: center; }
+.workout-card img { width: 50px !important; height: 50px; object-fit: cover; border-radius: 6px; margin: 0 !important; }
+.workout-card div { flex: 1; }
+.workout-card h3 { font-size: 15px; margin-bottom: 4px; }
+.workout-card p { color: #aaa; font-size: 13px; }
+.energy { font-size: 13px; white-space: nowrap; }
+.fav-heart { color: #ff6d00; font-size: 22px; cursor: pointer; }
+.fav-heart:hover { transform: scale(1.2); }
+
+.more-title { margin: 30px 0 15px 0; }
+.playlist-card { background: #181818; padding: 15px; border-radius: 9px; cursor: pointer; }
+.playlist-card:hover { background: #282828; transform: translateY(-5px); }
+.playlist-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 7px; margin-bottom: 13px; }
+.playlist-card h3 { font-size: 15px; margin-bottom: 8px; }
+.playlist-card p { color: #aaa; font-size: 13px; }
+
+@media(max-width: 700px){
+  .workout-top { flex-direction: column; text-align: center; }
+  .workout-cover { width: 120px; height: 120px; min-width: 120px; }
+  .workout-stats { justify-content: center; }
+  .energy { display: none; }
+  #timerText { margin-left: 0; width: 100%; }
+}
+
+.sidebar a{
+    color: inherit;
+    text-decoration: none;
+}

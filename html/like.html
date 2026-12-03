@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Musicify - Liked Songs</title>
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/liked.css">
+    <link rel="stylesheet" href="../css/like.css">
 </head>
 <body>
 
@@ -15,16 +15,17 @@
     <aside class="sidebar">
         <h1 class="logo">♫ Musicify</h1>
         <ul>
-            <li><a href="index.html">⌂ Home</a></li>
+            <li><a href="../index.html">⌂ Home</a></li>
             <li><a href="search.html">🔍 Search</a></li>
             <li><a href="lib.html">☷ Your Library</a></li>
             <li class="active">♡ Liked Songs</li>
         </ul>
         <hr>
+        
         <h3>Your Playlists</h3>
-        <p>My Favorites</p>
-        <p>Romantic Songs</p>
-        <p>Workout Mix</p>
+        <p><a href="fav.html">My Favorites</a></p>
+        <p><a href="romantic.html">Romantic Songs</a></p>
+        <p><a href="workout.html">Worlout Mix</a></p>
     </aside>
 
     <!-- Main -->
@@ -44,7 +45,7 @@
             <div>
                 <p>Playlist • Musicify</p>
                 <h1>Liked Songs</h1>
-                <p>8 songs • All your ♥ songs in one place</p>
+                <p>18 songs • All your ♥ songs in one place</p>
                 <button class="play-all" id="playAllBtn">▶ Play All</button>
                 <button class="shuffle-all" id="shuffleAllBtn">🔀 Shuffle</button>
             </div>
@@ -55,42 +56,92 @@
         <div class="music-grid liked-grid">
             <div class="music-card">
                 <img src="https://picsum.photos/200?random=11">
-                <h3>Punjabi Hits</h3><p>Best Punjabi songs • ♥ Liked</p>
-                <button class="unlike">♥</button>
-            </div>
-            <div class="music-card">
-                <img src="https://picsum.photos/200?random=22">
-                <h3>Gujarati Garba</h3><p>Navratri special • ♥ Liked</p>
-                <button class="unlike">♥</button>
-            </div>
-            <div class="music-card">
-                <img src="https://picsum.photos/200?random=31">
-                <h3>Hindi Hits</h3><p>Top Hindi songs • ♥ Liked</p>
-                <button class="unlike">♥</button>
-            </div>
-            <div class="music-card">
-                <img src="https://picsum.photos/200?random=43">
-                <h3>Pop Music</h3><p>Best pop collection • ♥ Liked</p>
+                <h3>Mere Yaar</h3><p>Diljit Dosanjh • ♥ Liked</p>
                 <button class="unlike">♥</button>
             </div>
             <div class="music-card">
                 <img src="https://picsum.photos/200?random=12">
-                <h3>Punjabi Love</h3><p>Romantic Punjabi • ♥ Liked</p>
+                <h3>Punjabi Love</h3><p>Guru Randhawa • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=13">
+                <h3>High Rated Beats</h3><p>Guru Randhawa • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=14">
+                <h3>Punjabi Sad</h3><p>Sidhu Moose Wala • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=21">
+                <h3>Gujarati Hits</h3><p>Aditya Gadhvi • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=22">
+                <h3>Garba Queen</h3><p>Kinjal Dave • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=23">
+                <h3>Gujarati Folk</h3><p>Jignesh Barot • ♥ Liked</p>
                 <button class="unlike">♥</button>
             </div>
             <div class="music-card">
                 <img src="https://picsum.photos/200?random=24">
-                <h3>Gujarati Love</h3><p>Romantic Gujarati • ♥ Liked</p>
+                <h3>Gujarati Love</h3><p>Jignesh Barot • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=31">
+                <h3>Tere Bina</h3><p>Arijit Singh • ♥ Liked</p>
                 <button class="unlike">♥</button>
             </div>
             <div class="music-card">
                 <img src="https://picsum.photos/200?random=32">
-                <h3>Romantic Hindi</h3><p>Love forever • ♥ Liked</p>
+                <h3>Raabta</h3><p>Arijit Singh • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=33">
+                <h3>Tum Se Hi</h3><p>Mohit Chauhan • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=34">
+                <h3>90s Classics</h3><p>Kumar Sanu • ♥ Liked</p>
                 <button class="unlike">♥</button>
             </div>
             <div class="music-card">
                 <img src="https://picsum.photos/200?random=41">
-                <h3>Top English</h3><p>Popular English hits • ♥ Liked</p>
+                <h3>Shape Of You</h3><p>Ed Sheeran • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=42">
+                <h3>Perfect</h3><p>Ed Sheeran • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=43">
+                <h3>Blinding Lights</h3><p>The Weeknd • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=44">
+                <h3>English Chill</h3><p>Dua Lipa • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=51">
+                <h3>52 Gaj Ka Daman</h3><p>Renuka Panwar • ♥ Liked</p>
+                <button class="unlike">♥</button>
+            </div>
+            <div class="music-card">
+                <img src="https://picsum.photos/200?random=52">
+                <h3>Haryanvi Dance</h3><p>Masoom Sharma • ♥ Liked</p>
                 <button class="unlike">♥</button>
             </div>
         </div>
@@ -99,7 +150,7 @@
         <div class="empty" id="emptyBox" style="display:none;">
             <h2>No Liked Songs Yet 💔</h2>
             <p>Tap ♥ on any song to add it here.</p>
-            <a href="index.html"><button class="play-all">Go to Home</button></a>
+            <a href="../index.html"><button class="play-all">Go to Home</button></a>
         </div>
     </main>
 </div>
@@ -134,10 +185,10 @@
     </div>
 </div>
 
-<audio id="audio"></audio>
+<audio id="mainaudio"></audio>
 
 <!-- SAME JS -->
-<script src="../js/script.js"></script>
+<script src="../javascript/script.js"></script>
 
 <!-- Only Liked Page Extra - Unlike + Play All -->
 <script>
