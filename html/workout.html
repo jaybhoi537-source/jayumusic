@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/workout.css">
 </head>
-<body>
+<body data-page="workout">
 
 <div class="container">
 
@@ -25,18 +25,18 @@
         <h3>Your Playlists</h3>
         <p><a href="fav.html">My Favorites</a></p>
         <p><a href="romantic.html">Romantic Songs</a></p>
-        <p><a href="workout.html">Worlout Mix</a></p>
+        <p><a href="workout.html">Workout Mix</a></p>
     </aside>
 
     <!-- Main -->
     <main class="main workout-main">
         <header>
             <div class="navigation">
-                <button onclick="history.back()">‹</button>
-                <button onclick="history.forward()">›</button>
+                <button>‹</button>
+                <button>›</button>
             </div>
             <input type="text" id="search" placeholder="Search workout songs...">
-            <button class="login">Login</button>
+            <span class="login" aria-label="Your music and preferences are saved in this browser">Saved on this device</span>
         </header>
 
         <!-- Workout Banner -->
@@ -48,14 +48,9 @@
             <div class="workout-info">
                 <p>Playlist • Musicify • High Energy</p>
                 <h1>Workout Mix</h1>
-                <p>8 songs • High BPM • No Slow Songs 🔥</p>
-                <button class="play-all" id="playAllBtn">▶ Play All</button>
-                <button class="shuffle-all" id="shuffleAllBtn">🔀 Shuffle</button>
-            </div>
-            <div class="workout-stats">
-                <div><b>45 min</b><span>Duration</span></div>
-                <div><b>140 BPM</b><span>Avg Beat</span></div>
-                <div><b>🔥 500</b><span>Kcal Burn</span></div>
+                <p><span id="collection-count">0 songs</span> • High-energy tracks 🔥</p>
+                <button class="play-all" data-play-collection="workout">▶ Play All</button>
+                <button class="shuffle-all" data-play-collection="workout" data-shuffle="true">🔀 Shuffle</button>
             </div>
         </section>
 
@@ -66,102 +61,39 @@
             <button class="timer-btn" data-min="30">30 Min</button>
             <button class="timer-btn active-timer" data-min="45">45 Min</button>
             <button class="timer-btn" data-min="60">60 Min</button>
-            <span id="timerText">45 min selected</span>
+            <span id="timerText" aria-live="polite">45:00 remaining</span>
+            <button type="button" class="timer-control" id="timerToggle">Start</button>
+            <button type="button" class="timer-control" id="timerReset">Reset</button>
         </div>
 
         <!-- Songs List - music-card so same script.js plays them -->
         <div class="fav-list-head">
-            <span>#</span><span>Title</span><span>Energy</span><span>♥</span>
+            <span>#</span><span>Title</span><span>Artist</span><span>♥</span>
         </div>
 
-        <div class="music-grid workout-grid">
-            <div class="music-card workout-card">
-                <span class="num">1</span>
-                <img src="https://picsum.photos/200?random=13">
-                <div><h3>High Rated Beats</h3><p>Guru Randhawa</p></div>
-                <span class="energy">🔥🔥🔥🔥🔥</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card workout-card">
-                <span class="num">2</span>
-                <img src="https://picsum.photos/200?random=51">
-                <div><h3>52 Gaj Ka Daman</h3><p>Renuka Panwar</p></div>
-                <span class="energy">🔥🔥🔥🔥</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card workout-card">
-                <span class="num">3</span>
-                <img src="https://picsum.photos/200?random=12">
-                <div><h3>Punjabi Love</h3><p>Guru Randhawa</p></div>
-                <span class="energy">🔥🔥🔥🔥🔥</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card workout-card">
-                <span class="num">4</span>
-                <img src="https://picsum.photos/200?random=52">
-                <div><h3>Haryanvi Dance</h3><p>Masoom Sharma</p></div>
-                <span class="energy">🔥🔥🔥🔥</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card workout-card">
-                <span class="num">5</span>
-                <img src="https://picsum.photos/200?random=43">
-                <div><h3>Blinding Lights</h3><p>The Weeknd</p></div>
-                <span class="energy">🔥🔥🔥</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card workout-card">
-                <span class="num">6</span>
-                <img src="https://picsum.photos/200?random=22">
-                <div><h3>Garba Queen</h3><p>Kinjal Dave</p></div>
-                <span class="energy">🔥🔥🔥🔥</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card workout-card">
-                <span class="num">7</span>
-                <img src="https://picsum.photos/200?random=14">
-                <div><h3>Punjabi Sad</h3><p>Sidhu Moose Wala</p></div>
-                <span class="energy">🔥🔥🔥🔥🔥</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card workout-card">
-                <span class="num">8</span>
-                <img src="https://picsum.photos/200?random=41">
-                <div><h3>Shape Of You</h3><p>Ed Sheeran</p></div>
-                <span class="energy">🔥🔥🔥</span>
-                <span class="fav-heart">♥</span>
-            </div>
-        </div>
-
-        <!-- More Playlists -->
-        <h2 class="more-title">More Energy Playlists</h2>
-        <div class="music-grid">
-            <div class="playlist-card"><img src="https://picsum.photos/200?random=81"><h3>Gym Pump</h3><p>20 songs</p></div>
-            <div class="playlist-card"><img src="https://picsum.photos/200?random=82"><h3>Running Mix</h3><p>18 songs</p></div>
-            <div class="playlist-card"><img src="https://picsum.photos/200?random=83"><h3>Party Hits</h3><p>25 songs</p></div>
-            <div class="playlist-card"><img src="https://picsum.photos/200?random=84"><h3>Dance Workout</h3><p>15 songs</p></div>
-        </div>
+        <div class="music-grid workout-grid"></div>
     </main>
 </div>
 
 <!-- Same Player - Same as Home -->
 <div class="music-player">
     <div class="player-song">
-        <img id="cover" src="https://picsum.photos/200?random=301" alt="Album cover">
+        <img id="cover" alt="Album cover">
         <div class="song-details">
-            <h4 id="song-title">High Rated</h4>
-            <p id="artist">Guru Randhawa</p>
+            <h4 id="song-title">Select a song</h4>
+            <p id="artist">Musicify</p>
         </div>
         <button class="like-btn" id="like">♥</button>
     </div>
     <div class="player-center">
         <div class="controls">
             <button id="shuffle">🔀</button>
-            <button onclick="previousSong()" id="prev" title="Previous">⏮</button>
+            <button id="prev" title="Previous">⏮</button>
             <button id="play">▶</button>
             <button id="next">⏭</button>
             <button id="repeat">🔁</button>
         </div>
+
         <div class="progress-area">
             <span id="current-time">0:00</span>
             <input type="range" id="progress" value="0" min="0" max="100">
@@ -174,34 +106,9 @@
     </div>
 </div>
 
-<audio id="mainaudio"></audio>
+<p id="player-status" class="player-status" role="status" aria-live="polite"></p>
+<audio id="mainaudio" preload="none"></audio>
 <script src="../javascript/script.js"></script>
-
-<!-- Only Workout Extra -->
-<script>
-  document.getElementById("playAllBtn").addEventListener("click", () => {
-    document.querySelector(".workout-grid .music-card").click();
-  });
-  document.getElementById("shuffleAllBtn").addEventListener("click", () => {
-    let cards = document.querySelectorAll(".workout-grid .music-card");
-    cards[Math.floor(Math.random() * cards.length)].click();
-  });
-  // Workout Timer buttons
-  document.querySelectorAll(".timer-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".timer-btn").forEach(b => b.classList.remove("active-timer"));
-      btn.classList.add("active-timer");
-      document.getElementById("timerText").textContent = btn.dataset.min + " min selected - Workout Start! 💪";
-    });
-  });
-  document.querySelectorAll(".fav-heart").forEach(heart => {
-    heart.addEventListener("click", (e) => {
-      e.stopPropagation();
-      heart.classList.toggle("liked");
-      heart.style.color = heart.classList.contains("liked") ? "#ff6d00" : "#555";
-    });
-  });
-</script>
 
 </body>
 </html>

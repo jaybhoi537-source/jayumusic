@@ -6,7 +6,7 @@
     <title>Musicify - Home</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="home">
 
 <div class="container">
 
@@ -26,7 +26,7 @@
         <h3>Your Playlists</h3>
         <p><a href="html/fav.html">My Favorites</a></p>
         <p><a href="html/romantic.html">Romantic Songs</a></p>
-        <p><a href="html/workout.html">Worlout Mix</a></p>
+        <p><a href="html/workout.html">Workout Mix</a></p>
     </aside>
 
     <!-- Main Content -->
@@ -37,11 +37,10 @@
                 <button>‹</button>
                 <button>›</button>
             </div>
-
             <input type="text" id="search"
                    placeholder="Search songs, artists...">
 
-            <button class="login">Login</button>
+            <span class="login" aria-label="Your music and preferences are saved in this browser">Saved on this device</span>
         </header>
 
         <!-- Welcome -->
@@ -55,171 +54,63 @@
             <h2>Browse Categories</h2>
 
             <div class="category-grid">
-                <div class="category punjabi">Punjabi</div>
-                <div class="category gujarati">Gujarati</div>
-                <div class="category hindi">Hindi</div>
-                <div class="category english">English</div>
-                <div class="category bollywood">Bollywood</div>
-                <div class="category haryanvi">Haryanvi</div>
+                <button class="category punjabi" data-category="punjabi">Punjabi</button>
+                <button class="category gujarati" data-category="gujarati">Gujarati</button>
+                <button class="category hindi" data-category="hindi">Hindi</button>
+                <button class="category english" data-category="english">English</button>
+                <button class="category bollywood" data-category="bollywood">Bollywood</button>
+                <button class="category romantic-category" data-category="romantic">Romantic</button>
             </div>
         </section>
 
         <!-- Punjabi -->
-        <section class="music-section">
+        <section class="music-section" id="category-punjabi" data-home-category="punjabi">
             <div class="section-heading">
                 <h2>Punjabi Hits 🔥</h2>
-                <a href="#">Show all</a>
+                <a href="html/search.html?category=punjabi">Show all</a>
             </div>
 
-            <div class="music-grid">
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=11">
-                    <h3>Mere Yaar</h3>
-                    <p>Diljit Dosanjh</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=12">
-                    <h3>Punjabi Love</h3>
-                    <p>Guru Randhawa</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=13">
-                    <h3>High Rated Beats</h3>
-                    <p>Guru Randhawa</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=14">
-                    <h3>Punjabi Sad</h3>
-                    <p>Sidhu Moose Wala</p>
-                </div>
-            </div>
+            <div class="music-grid"></div>
         </section>
 
         <!-- Gujarati -->
-        <section class="music-section">
+        <section class="music-section" id="category-gujarati" data-home-category="gujarati">
             <div class="section-heading">
                 <h2>Gujarati Songs 💚</h2>
-                <a href="#">Show all</a>
+                <a href="html/search.html?category=gujarati">Show all</a>
             </div>
 
-            <div class="music-grid">
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=21">
-                    <h3>Gujarati Hits</h3>
-                    <p>Aditya Gadhvi</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=22">
-                    <h3>Garba Queen</h3>
-                    <p>Kinjal Dave</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=23">
-                    <h3>Gujarati Folk</h3>
-                    <p>Jignesh Barot</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=24">
-                    <h3>Gujarati Love</h3>
-                    <p>Jignesh Barot</p>
-                </div>
-            </div>
+            <div class="music-grid"></div>
         </section>
 
         <!-- Hindi -->
-        <section class="music-section">
+        <section class="music-section" id="category-hindi" data-home-category="hindi">
             <div class="section-heading">
                 <h2>Hindi Songs 🎧</h2>
-                <a href="#">Show all</a>
+                <a href="html/search.html?category=hindi">Show all</a>
             </div>
 
-            <div class="music-grid">
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=31">
-                    <h3>Tere Bina</h3>
-                    <p>Arijit Singh</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=32">
-                    <h3>Raabta</h3>
-                    <p>Arijit Singh</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=33">
-                    <h3>Tum Se Hi</h3>
-                    <p>Mohit Chauhan</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=34">
-                    <h3>90s Classics</h3>
-                    <p>Evergreen songs</p>
-                </div>
-            </div>
+            <div class="music-grid"></div>
         </section>
 
         <!-- English -->
-        <section class="music-section">
+        <section class="music-section" id="category-english" data-home-category="english">
             <div class="section-heading">
                 <h2>English Songs 🌎</h2>
-                <a href="#">Show all</a>
+                <a href="html/search.html?category=english">Show all</a>
             </div>
 
-            <div class="music-grid">
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=41">
-                    <h3>Shape Of You</h3>
-                    <p>Ed Sheeran</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=42">
-                    <h3>Perfect</h3>
-                    <p>Ed Sheeran</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=43">
-                    <h3>Blinding Lights</h3>
-                    <p>The Weeknd</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=44">
-                    <h3>English Chill</h3>
-                    <p>Relax and enjoy</p>
-                </div>
-            </div>
+            <div class="music-grid"></div>
         </section>
 
-        <!-- Haryanvi -->
-        <section class="music-section">
+        <!-- Romantic -->
+        <section class="music-section" id="category-romantic" data-home-category="romantic">
             <div class="section-heading">
-                <h2>Haryanvi Hits 🎵</h2>
-                <a href="#">Show all</a>
+                <h2>Romantic 🎵</h2>
+                <a href="html/search.html?category=romantic">Show all</a>
             </div>
 
-            <div class="music-grid">
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=51">
-                    <h3>52 Gaj Ka Daman</h3>
-                    <p>Renuka Panwar</p>
-                </div>
-
-                <div class="music-card">
-                    <img src="https://picsum.photos/200?random=52">
-                    <h3>Haryanvi Dance</h3>
-                    <p>Party collection</p>
-                </div>
-            </div>
+            <div class="music-grid"></div>
         </section>
 
     </main>
@@ -230,11 +121,11 @@
 
     <!-- Song Information -->
     <div class="player-song">
-        <img id="cover" src="https://picsum.photos/200?random=11" alt="Album cover">
+        <img id="cover" alt="Album cover">
 
         <div class="song-details">
-            <h4 id="song-title">Punjabi Song</h4>
-            <p id="artist">Unknown Artist</p>
+            <h4 id="song-title">Select a song</h4>
+            <p id="artist">Musicify</p>
         </div>
         <button class="like-btn" id="like">♡</button>
     </div>
@@ -244,7 +135,7 @@
 
         <div class="controls">
             <button id="shuffle">🔀</button>
-            <button onclick="previousSong()" id="prev" title="Previous">⏮</button>
+            <button id="prev" title="Previous">⏮</button>
             <button id="play">▶</button>
             <button id="next">⏭</button>
             <button id="repeat">🔁</button>
@@ -278,8 +169,9 @@
 
 </div>
 
+<p id="player-status" class="player-status" role="status" aria-live="polite"></p>
 <!-- Audio -->
-<audio id="mainaudio"></audio>
+<audio id="mainaudio" preload="none"></audio>
 
 <script src="javascript/script.js"></script>
 

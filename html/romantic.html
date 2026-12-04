@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/romantic.css">
 </head>
-<body>
+<body data-page="romantic">
 
 <div class="container">
 
@@ -25,18 +25,18 @@
         <h3>Your Playlists</h3>
         <p><a href="fav.html">My Favorites</a></p>
         <p><a href="romantic.html">Romantic Songs</a></p>
-        <p><a href="workout.html">Worlout Mix</a></p>
+        <p><a href="workout.html">Workout Mix</a></p>
     </aside>
 
     <!-- Main -->
     <main class="main romantic-main">
         <header>
             <div class="navigation">
-                <button onclick="history.back()">‹</button>
-                <button onclick="history.forward()">›</button>
+                <button>‹</button>
+                <button>›</button>
             </div>
             <input type="text" id="search" placeholder="Search romantic songs...">
-            <button class="login">Login</button>
+            <span class="login" aria-label="Your music and preferences are saved in this browser">Saved on this device</span>
         </header>
 
         <!-- Romantic Banner -->
@@ -48,9 +48,9 @@
             <div class="romantic-info">
                 <p>Playlist • Musicify • For Lovers</p>
                 <h1>Romantic Songs</h1>
-                <p>8 songs • Love, feelings & slow melodies</p>
-                <button class="play-all" id="playAllBtn">▶ Play All</button>
-                <button class="shuffle-all" id="shuffleAllBtn">🔀 Shuffle</button>
+                <p><span id="collection-count">0 songs</span> • Love, feelings & slow melodies</p>
+                <button class="play-all" data-play-collection="romantic">▶ Play All</button>
+                <button class="shuffle-all" data-play-collection="romantic" data-shuffle="true">🔀 Shuffle</button>
             </div>
         </section>
 
@@ -61,93 +61,27 @@
 
         <!-- Songs List - music-card so same script.js plays them -->
         <div class="fav-list-head">
-            <span>#</span><span>Title</span><span>Mood</span><span>♥</span>
+            <span>#</span><span>Title</span><span>Artist</span><span>♥</span>
         </div>
 
-        <div class="music-grid romantic-grid">
-            <div class="music-card romantic-card">
-                <span class="num">1</span>
-                <img src="https://picsum.photos/200?random=31">
-                <div><h3>Tere Bina</h3><p>Arijit Singh</p></div>
-                <span class="mood">💕 Love</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card romantic-card">
-                <span class="num">2</span>
-                <img src="https://picsum.photos/200?random=32">
-                <div><h3>Raabta</h3><p>Arijit Singh</p></div>
-                <span class="mood">💘 Soulful</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card romantic-card">
-                <span class="num">3</span>
-                <img src="https://picsum.photos/200?random=12">
-                <div><h3>Punjabi Love</h3><p>Guru Randhawa</p></div>
-                <span class="mood">💞 Punjabi</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card romantic-card">
-                <span class="num">4</span>
-                <img src="https://picsum.photos/200?random=24">
-                <div><h3>Gujarati Love</h3><p>Jignesh Barot</p></div>
-                <span class="mood">💓 Gujarati</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card romantic-card">
-                <span class="num">5</span>
-                <img src="https://picsum.photos/200?random=42">
-                <div><h3>Perfect</h3><p>Ed Sheeran • English</p></div>
-                <span class="mood">💗 English</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card romantic-card">
-                <span class="num">6</span>
-                <img src="https://picsum.photos/200?random=33">
-                <div><h3>Tum Se Hi</h3><p>Mohit Chauhan • Hindi</p></div>
-                <span class="mood">💌 Classic</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card romantic-card">
-                <span class="num">7</span>
-                <img src="https://picsum.photos/200?random=23">
-                <div><h3>Gujarati Folk</h3><p>Jignesh Barot</p></div>
-                <span class="mood">💖 Folk Love</span>
-                <span class="fav-heart">♥</span>
-            </div>
-            <div class="music-card romantic-card">
-                <span class="num">8</span>
-                <img src="https://picsum.photos/200?random=11">
-                <div><h3>Mere Yaar</h3><p>Diljit Dosanjh</p></div>
-                <span class="mood">💝 Yaar</span>
-                <span class="fav-heart">♥</span>
-            </div>
-        </div>
-
-        <!-- More Playlists -->
-        <h2 class="more-title">More Love Playlists</h2>
-        <div class="music-grid">
-            <div class="playlist-card"><img src="https://picsum.photos/200?random=71"><h3>90s Love Songs</h3><p>12 songs</p></div>
-            <div class="playlist-card"><img src="https://picsum.photos/200?random=72"><h3>Sad Love</h3><p>10 songs</p></div>
-            <div class="playlist-card"><img src="https://picsum.photos/200?random=73"><h3>Wedding Songs</h3><p>15 songs</p></div>
-            <div class="playlist-card"><img src="https://picsum.photos/200?random=74"><h3>Long Drive Love</h3><p>18 songs</p></div>
-        </div>
+        <div class="music-grid romantic-grid"></div>
     </main>
 </div>
 
 <!-- Same Player - Same as Home -->
 <div class="music-player">
     <div class="player-song">
-        <img id="cover" src="https://picsum.photos/200?random=201" alt="Album cover">
+        <img id="cover" alt="Album cover">
         <div class="song-details">
-            <h4 id="song-title">Tere Bina</h4>
-            <p id="artist">Arijit Singh</p>
+            <h4 id="song-title">Select a song</h4>
+            <p id="artist">Musicify</p>
         </div>
         <button class="like-btn" id="like">♥</button>
     </div>
     <div class="player-center">
         <div class="controls">
             <button id="shuffle">🔀</button>
-            <button onclick="previousSong()" id="prev" title="Previous">⏮</button>
+            <button id="prev" title="Previous">⏮</button>
             <button id="play">▶</button>
             <button id="next">⏭</button>
             <button id="repeat">🔁</button>
@@ -164,26 +98,9 @@
     </div>
 </div>
 
-<audio id="mainaudio"></audio>
+<p id="player-status" class="player-status" role="status" aria-live="polite"></p>
+<audio id="mainaudio" preload="none"></audio>
 <script src="../javascript/script.js"></script>
-
-<!-- Only Romantic Extra -->
-<script>
-  document.getElementById("playAllBtn").addEventListener("click", () => {
-    document.querySelector(".romantic-grid .music-card").click();
-  });
-  document.getElementById("shuffleAllBtn").addEventListener("click", () => {
-    let cards = document.querySelectorAll(".romantic-grid .music-card");
-    cards[Math.floor(Math.random() * cards.length)].click();
-  });
-  document.querySelectorAll(".fav-heart").forEach(heart => {
-    heart.addEventListener("click", (e) => {
-      e.stopPropagation();
-      heart.classList.toggle("liked");
-      heart.style.color = heart.classList.contains("liked") ? "#ff4d6d" : "#555";
-    });
-  });
-</script>
 
 </body>
 </html>
